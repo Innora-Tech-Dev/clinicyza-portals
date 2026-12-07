@@ -46,10 +46,71 @@
 }
 
 .tagline {
+  max-width: 460px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.brandBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.brandAccent {
   font-family: var(--font-family-accent);
   font-style: italic;
-  font-size: 22px;
+  font-weight: var(--font-weight-regular);
   color: var(--color-lavender-300);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandFoot {
+  margin: 0;
+  font-size: var(--font-size-table);
+  color: var(--color-navy-400);
+}
+
+.topRow {
+  align-self: stretch;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.backToSite {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-600);
+  text-decoration: none;
 }
 
 .badges {
@@ -72,7 +133,7 @@
 
 .card {
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
   padding: var(--space-10);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-card);
@@ -102,4 +163,9 @@
   .card {
     padding: var(--space-6);
   }
+}
+
+.brandTop {
+  position: relative;
+  z-index: 1;
 }

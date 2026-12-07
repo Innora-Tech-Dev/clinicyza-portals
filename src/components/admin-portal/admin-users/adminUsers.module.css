@@ -1,0 +1,144 @@
+/* Admin users & roles — Admin p.25 */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--portal-card-radius);
+  background: var(--color-white);
+}
+
+.card > :global(.ant-skeleton),
+.card > span {
+  padding: 20px;
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.cardHead h3 {
+  margin: 0;
+  font-size: var(--font-size-section-title);
+}
+
+.cardTools {
+  display: flex;
+  gap: 8px;
+}
+
+.matrixScroll {
+  overflow-x: auto;
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-portal-body);
+}
+
+.matrix th,
+.matrix td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-hairline);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.matrix thead th {
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  white-space: normal;
+  color: var(--color-navy-600);
+}
+
+.matrix th[scope="row"],
+.matrix thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-white);
+  text-align: left;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-navy-900);
+}
+
+.matrix tbody tr:hover td,
+.matrix tbody tr:hover th {
+  background: var(--color-lavender-50);
+}
+
+.note {
+  margin: 0;
+  padding: 12px 20px;
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}
+
+.rolePill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender);
+  font-size: var(--font-size-table);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-violet);
+}
+
+.roleSelect {
+  min-width: 140px;
+}
+
+.roleSelect :global(.ant-select-selection-item) {
+  color: var(--color-violet);
+  font-weight: var(--font-weight-semibold);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-navy-600);
+  cursor: pointer;
+}
+
+.more:hover {
+  background: var(--color-lavender);
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Side by side only when there's room for both (Admin p.25 is drawn at 1512px+) */
+@media (min-width: 1680px) {
+  .layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}

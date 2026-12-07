@@ -1,0 +1,265 @@
+/* Charts — Admin p.1 / p.8. Series order navy → violet → lavender-300 → success → warning. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--portal-card-radius);
+  background: var(--color-white);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cardTitle {
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-section-title);
+  line-height: var(--line-height-section-title);
+}
+
+.cardMeta {
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}
+
+.figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grid {
+  stroke: var(--color-hairline);
+  stroke-width: 1;
+}
+
+.axis {
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  fill: var(--color-muted);
+}
+
+.legend,
+.donutLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--font-size-table);
+  color: var(--color-navy-600);
+}
+
+.legend span,
+.donutLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.swatchLine {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* ---- Donut ---- */
+.donutWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.donut {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.donut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donutCenter strong {
+  font-family: var(--font-family-heading);
+  font-size: 26px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.donutCenter small {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.donutLegend {
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+/* ---- Horizontal bars ---- */
+.hbars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hbarRow {
+  display: grid;
+  grid-template-columns: minmax(70px, 120px) 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.hbarLabel {
+  overflow: hidden;
+  font-size: var(--font-size-portal-body);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-navy-900);
+}
+
+.hbarTrack {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender);
+}
+
+.hbarFill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.fill_navy { background: var(--color-navy-900); }
+.fill_violet { background: var(--color-violet); }
+
+.hbarValue {
+  min-width: 48px;
+  font-weight: var(--font-weight-semibold);
+  text-align: right;
+  color: var(--color-navy-900);
+}
+
+/* Label + value on top, bar underneath (Admin p.4 "Visit reasons") */
+.hbarsTop .hbarRow {
+  grid-template-columns: 1fr auto;
+  row-gap: 6px;
+}
+
+.hbarsTop .hbarTrack {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+/* ---- Stacked bars ---- */
+.stackRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stackRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stackTrack {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.stackTrack span {
+  display: block;
+  height: 100%;
+}
+
+/* ---- Heatmap ---- */
+.heatmap {
+  display: grid;
+  gap: 4px;
+}
+
+.heatRow {
+  display: contents;
+}
+
+.heatCell {
+  aspect-ratio: 1.4;
+  min-height: 14px;
+  border-radius: 4px;
+}
+
+.heatColLabel,
+.heatRowLabel {
+  font-size: 11px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.heatRowLabel {
+  padding-right: 6px;
+  text-align: right;
+  align-self: center;
+}
+
+.heatLegend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-3);
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}
+
+.heatLegend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}

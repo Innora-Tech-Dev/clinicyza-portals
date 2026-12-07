@@ -1,0 +1,32 @@
+/* Shared chat thread (M10, spec §3.5). */
+.thread { display: flex; flex-direction: column; min-height: 0; height: 100%; gap: 8px; }
+.messages { flex: 1; min-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 4px; }
+.compact .messages { min-height: 220px; max-height: 360px; }
+.item { display: flex; flex-direction: column; }
+.empty { margin: 0; padding: var(--space-6); color: var(--color-text-secondary); text-align: center; }
+.more { align-self: center; padding: 4px 12px; border: 1px solid var(--color-hairline); border-radius: 999px; background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.disclosure { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--color-lavender-100); color: var(--color-navy); font-size: 13px; }
+.offline { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--color-warning-bg); color: #8a5a10; font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.emergency { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: var(--color-danger); color: #fff; font-size: 14px; }
+.internal { align-self: stretch; padding: 10px 12px; border: 1px dashed var(--color-warning); border-radius: 12px; background: var(--color-warning-bg); font-size: 14px; }
+.internal small { color: #8a5a10; font-weight: 700; }
+.internal p { margin: 4px 0 0; }
+.msgActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; font-size: 12px; }
+.msgActionsMine { justify-content: flex-end; }
+.msgActions button { padding: 0; border: 0; background: none; color: var(--color-violet); font: inherit; font-size: 12px; cursor: pointer; }
+.flagTag { color: var(--color-danger); font-weight: 600; }
+.hiddenNote { color: var(--color-danger); font-size: 12px; }
+.fileLink { display: inline-flex; gap: 6px; align-items: center; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.booking { display: flex; flex-direction: column; gap: 6px; }
+.typing { margin: 0; color: var(--color-text-secondary); font-size: 13px; font-style: italic; }
+.locked { display: flex; gap: 6px; align-items: center; margin: 0; padding: 12px; border-radius: 12px; background: var(--color-neutral-bg); font-size: 14px; }
+.composer { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--color-hairline); }
+.row { display: flex; align-items: flex-end; gap: 8px; }
+.row textarea { flex: 1; min-height: 40px; max-height: 140px; padding: 9px 12px; border: 1px solid var(--color-hairline); border-radius: 12px; font: inherit; font-size: 15px; resize: vertical; }
+.row textarea:focus { outline: none; border-color: var(--color-violet); box-shadow: var(--shadow-focus); }
+.iconBtn { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--color-hairline); border-radius: 12px; background: #fff; cursor: pointer; }
+.editing { margin: 0; font-size: 13px; color: var(--color-text-secondary); }
+.editing button { padding: 0; border: 0; background: none; color: var(--color-violet); cursor: pointer; font: inherit; }
+.internalToggle { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; }
+.internalOn { color: #8a5a10; }
+.posting { color: var(--color-text-secondary); }

@@ -1,6 +1,517 @@
+/* Doctor dashboard — Clinical hub (Doctor p.7-8). */
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  max-width: 1280px;
+  gap: var(--space-5);
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-lg, 20px);
+  background: var(--gradient-navy, var(--color-navy));
+  color: #fff;
+}
+.clock {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+}
+.clock strong {
+  font-size: 40px;
+  line-height: 1;
+}
+.clock span {
+  color: var(--color-lavender-200);
+}
+.greeting {
+  margin: 0;
+  font-size: 28px;
+  color: #fff;
+}
+.heroLine {
+  margin: 0;
+  color: var(--color-lavender-100);
+}
+.heroRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+.heroChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.heroChips li {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+}
+.heroActions {
+  display: flex;
+  gap: var(--space-2);
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-4);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+}
+.kpi strong {
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--color-navy);
+}
+.kpi span:last-of-type,
+.kpi small {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+.kpiIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--color-lavender-100);
+  color: var(--color-violet);
+}
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.threeCol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.card {
+  padding: var(--space-5);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+}
+.nextUp {
+  border: 2px solid var(--color-lavender-300);
+}
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.cardHead .cardTitle,
+.cardHead .eyebrow {
+  margin: 0;
+}
+.cardTitle {
+  margin: 0 0 var(--space-4);
+  font-size: 18px;
+  color: var(--color-navy);
+}
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-violet);
+}
+.muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.countdown {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender-100);
+  color: var(--color-violet);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+}
+.nextWho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.nextName {
+  font-size: 20px;
+  color: var(--color-navy);
+}
+.reasonBox {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-input);
+  background: var(--color-lavender-50);
+}
+.reasonBox p:last-child {
+  margin: 0;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender-100);
+  font-size: 13px;
+}
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.queueTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.qTab,
+.qTabOn {
+  padding: 6px 12px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.qTabOn {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+  color: #fff;
+}
+.workList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.workList li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+.workList li span {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+.workList small {
+  color: var(--color-text-secondary);
+}
+.clear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--color-lavender-300);
+  border-radius: var(--radius-input);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.navBtns {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+}
+.navBtns button,
+.monthHead button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 8px;
+  background: var(--color-white);
+  cursor: pointer;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(64px, 1fr));
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.stripDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2) 4px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  font: inherit;
+  cursor: pointer;
+}
+.stripDay strong {
+  font-size: 18px;
+  color: var(--color-navy);
+}
+.stripDay small {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+.stripOn {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+}
+.stripOn strong,
+.stripOn small {
+  color: #fff;
+}
+.calRow {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+.monthHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+.wd {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.md {
+  position: relative;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.md:hover {
+  background: var(--color-lavender-50);
+}
+.mdOut {
+  color: var(--color-text-muted, #a4a9bb);
+}
+.mdToday {
+  background: var(--color-lavender-100);
+}
+.mdOn {
+  background: var(--color-navy);
+  color: #fff;
+}
+.dot {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--color-violet);
+}
+.daylineHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-3);
+}
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slot {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-input);
+  background: var(--color-lavender-100);
+  color: var(--color-navy);
+  font-size: 14px;
+  text-decoration: none;
+}
+.slotDone {
+  background: var(--color-success-bg);
+}
+.slotOff {
+  background: var(--color-neutral-bg);
+  color: var(--color-text-secondary);
+}
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-lavender-50);
+}
+.column h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+.kanbanCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  color: var(--color-navy);
+  text-decoration: none;
+  font-size: 14px;
+}
+.kanbanCard span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+}
+.kanbanCard small {
+  color: var(--color-text-secondary);
+}
+.weekBars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+  height: 180px;
+  margin: 0;
+}
+.weekCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.weekCol small,
+.weekVal {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.weekTrack {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  flex: 1;
+  width: 28px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-neutral-bg);
+}
+.weekHeld {
+  background: var(--color-navy);
+}
+.weekBooked {
+  background: var(--color-lavender-300);
+}
+.quick {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.quickItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  color: var(--color-navy);
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  text-decoration: none;
+}
+.quickItem:hover {
+  border-color: var(--color-lavender-300);
+  background: var(--color-lavender-50);
+}
+@media (max-width: 1200px) {
+  .kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .threeCol,
+  .quick {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .twoCol,
+  .threeCol,
+  .calRow,
+  .pipeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero {
+    padding: var(--space-5);
+  }
+}
+@media (max-width: 560px) {
+  .kpis,
+  .quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workList li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .workList li > :first-child {
+    grid-column: 1 / -1;
+  }
 }

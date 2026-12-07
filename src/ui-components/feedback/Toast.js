@@ -6,6 +6,21 @@ import styles from "./feedback.module.css";
 
 const ICONS = { success: CircleCheck, error: CircleAlert, info: Info };
 
+/** Static navy toast with Undo (Admin p.1) — for showcases; at runtime use useToast().withUndo(). */
+export function UndoToast({ title, onUndo }) {
+  return (
+    <div className={styles.undoToast} role="status">
+      <span className={`${styles.toastIcon} ${styles.toast_success}`}>
+        <CircleCheck size={18} strokeWidth={2} />
+      </span>
+      <span className={styles.undoText}>{title}</span>
+      <button type="button" className={styles.undoButton} onClick={onUndo}>
+        Undo
+      </button>
+    </div>
+  );
+}
+
 /**
  * Static toast card (e.g. "Prescription sent — Farmacia Centrale, Milan").
  * For pop-up toasts use the useToast() hook below.
@@ -53,5 +68,34 @@ export function useToast() {
     });
   };
 
-  return { success: open("success"), error: open("error"), info: open("info") };
+  /** Toast with an Undo link (Admin p.1 "Refund of €45.00 issued for APT-20481 · Undo"). */
+  const withUndo = (title, onUndo, { duration = 6 } = {}) => {
+    const key = `undo-${Date.now()}`;
+    notification.open({
+      key,
+      title,
+      duration,
+      placement: "bottom",
+      className: styles.undoPopup,
+      icon: (
+        <span className={`${styles.toastIcon} ${styles.toast_success}`}>
+          <CircleCheck size={18} strokeWidth={2} />
+        </span>
+      ),
+      actions: (
+        <button
+          type="button"
+          className={styles.undoButton}
+          onClick={() => {
+            notification.destroy(key);
+            onUndo?.();
+          }}
+        >
+          Undo
+        </button>
+      ),
+    });
+  };
+
+  return { success: open("success"), error: open("error"), info: open("info"), withUndo };
 }

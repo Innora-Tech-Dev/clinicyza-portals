@@ -1,0 +1,160 @@
+/* Notifications dropdown — Admin p.7, Doctor p.4, Patient p.9 */
+
+.notifications {
+  width: min(420px, calc(100vw - 32px));
+}
+
+.notificationsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 12px;
+}
+
+.notificationsTitle {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-section-title);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.linkButton,
+.viewAll {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.chipRow {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0 20px 14px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.chip {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  font: inherit;
+  font-size: var(--font-size-table);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+  cursor: pointer;
+}
+
+.chipActive {
+  border-color: var(--color-navy-900);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.notificationItems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.notificationItem {
+  display: flex;
+  gap: var(--space-3);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.notificationIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.tone_lavender { background: var(--color-lavender); color: var(--color-violet); }
+.tone_success { background: var(--color-success-bg); color: var(--color-success); }
+.tone_warning { background: var(--color-warning-bg); color: #9a6413; }
+.tone_danger { background: var(--color-danger-bg); color: var(--color-danger); }
+.tone_info { background: var(--color-info-bg); color: var(--color-info); }
+.tone_navy { background: var(--color-navy-900); color: var(--color-white); }
+
+.notificationText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.notificationTitle {
+  font-size: var(--font-size-portal-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.notificationDescription,
+.notificationTime {
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}
+
+.unreadDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--color-violet);
+}
+
+.viewAll {
+  display: block;
+  padding: 14px 20px;
+  text-align: center;
+}
+
+.notificationsEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 24px 32px;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--color-lavender);
+  color: var(--color-violet);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.emptyText {
+  margin: 0;
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}

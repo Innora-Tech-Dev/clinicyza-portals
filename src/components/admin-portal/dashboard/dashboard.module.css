@@ -1,6 +1,21 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  max-width: 1280px;
-}
+.page { display: flex; flex-direction: column; gap: var(--space-5); }
+.hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-6); border-radius: 20px; background: var(--gradient-navy, var(--color-navy)); color: #fff; }
+.hero h1 { margin: 0 0 4px; font-size: 26px; color: #fff; }
+.hero p { margin: 0; color: var(--color-lavender-100); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 6px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font-size: 13px; font-weight: 600; }
+.chips .ok { background: rgba(31,157,107,.25); }
+.chips .warn { background: rgba(232,163,61,.3); }
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.card { padding: var(--space-5); border: 1px solid var(--color-hairline); border-radius: var(--radius-card); background: #fff; }
+.card h2 { margin: 0 0 12px; font-size: 18px; color: var(--color-navy); }
+.list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--color-hairline); font-size: 14px; }
+.list a { color: var(--color-navy); text-decoration: none; }
+.list a:hover { text-decoration: underline; }
+.list small { color: var(--color-text-secondary); }
+.muted { margin: 0; color: var(--color-text-secondary); font-size: 14px; }
+@media (max-width: 1200px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .three { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two { grid-template-columns: minmax(0, 1fr); } .hero { padding: var(--space-5); } }

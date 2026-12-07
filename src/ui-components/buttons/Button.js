@@ -6,8 +6,9 @@ import styles from "./button.module.css";
 /**
  * Base button — every state file (Default / Hover / Disabled / Loading) renders this.
  *
- * @param {"primary"|"secondary"|"ghost"|"soft"} variant
- * @param {"sm"|"md"|"lg"} size      sm = 40px · md = 48px · lg = 56px
+ * @param {"primary"|"secondary"|"ghost"|"soft"|"destructive"} variant
+ * @param {"xs"|"sm"|"md"|"lg"} size  xs = 32px · sm = 40px · md = 48px · lg = 56px
+ * Shape follows the portal: rounded rectangle in admin/doctor, pill in patient (data-portal).
  * @param {string}  href             renders a Next.js <Link> instead of <button>
  * @param {string}  icon             icon name from ui-components/icons (shown after label)
  * @param {string}  iconLeft         icon name shown before the label

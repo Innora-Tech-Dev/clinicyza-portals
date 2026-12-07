@@ -1,0 +1,124 @@
+/* Patient › Appointments (Patient p.16-17). */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card-patient);
+  background: var(--color-white);
+}
+.stat strong {
+  font-family: var(--font-family-heading);
+  font-size: 26px;
+  line-height: 32px;
+  color: var(--color-navy-900);
+}
+.stat span {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.list {
+  margin-top: var(--space-5);
+}
+.whenCell,
+.who span {
+  display: flex;
+  flex-direction: column;
+}
+.whenCell small,
+.who small {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.muted {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+.cards {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card-patient);
+  background: var(--color-white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cardWhen {
+  grid-column: 1 / -1;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-lavender);
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+.join {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+.join p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.join a {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+.calendarLinks {
+  font-size: 13px !important;
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  background: var(--color-lavender-50, #faf5ff);
+}
+@media (max-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desktop {
+    display: none;
+  }
+  .cards {
+    display: flex;
+  }
+}

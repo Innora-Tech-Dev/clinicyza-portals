@@ -1,0 +1,706 @@
+/* Patient-specific components — Patient p.2, p.9. Airier, pill buttons, 20px cards, ≥48px tap targets. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card-patient);
+  background: var(--color-white);
+}
+
+.tint_lavender { background: var(--color-lavender); color: var(--color-violet); }
+.tint_info { background: var(--color-info-bg); color: var(--color-info); }
+.tint_warning { background: var(--color-warning-bg); color: #9a6413; }
+.tint_success { background: var(--color-success-bg); color: var(--color-success); }
+.tint_danger { background: var(--color-danger-bg); color: var(--color-danger); }
+
+/* ---- Appointment card ---- */
+.apptHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.apptWho,
+.docText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.apptWho strong,
+.docText strong {
+  font-size: 17px;
+  color: var(--color-navy-900);
+}
+
+.apptWho small,
+.docText small {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+.strike {
+  text-decoration: line-through;
+  color: var(--color-muted) !important;
+}
+
+.appt_cancelled {
+  background: var(--color-white);
+  opacity: 0.92;
+}
+
+.apptWhen {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--color-lavender);
+}
+
+.apptWhen strong {
+  font-size: 17px;
+  color: var(--color-navy-900);
+}
+
+.apptWhen small {
+  font-size: var(--font-size-sm);
+  color: var(--color-navy-600);
+}
+
+.apptActions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+/* ---- Live card ---- */
+.liveCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border-radius: var(--radius-card-patient);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.liveTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.livePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.liveWho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.liveWho span {
+  display: flex;
+  flex-direction: column;
+}
+
+.liveWho strong {
+  font-family: var(--font-family-heading);
+  font-size: 20px;
+}
+
+.liveWho small {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.liveJoin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-navy-900);
+  font: inherit;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+/* ---- Document card ---- */
+.docCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 16px;
+  background: var(--color-white);
+}
+
+.docIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.docText strong {
+  font-size: 16px;
+}
+
+.roundBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-navy-900);
+  cursor: pointer;
+}
+
+.roundBtn:hover {
+  background: var(--color-lavender);
+}
+
+/* ---- Medication card ---- */
+.medHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.medFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ---- Doctor mini-card ---- */
+.doctorCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 18px;
+  border: 1.5px solid var(--color-hairline);
+  border-radius: var(--radius-card-patient);
+  background: var(--color-white);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.doctorSelected {
+  border-color: var(--color-violet);
+  box-shadow: 0 0 0 3px var(--color-violet-halo);
+}
+
+.doctorTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.doctorCard > strong {
+  font-size: 17px;
+  color: var(--color-navy-900);
+}
+
+.doctorCard > small {
+  color: var(--color-muted);
+}
+
+.seenChip {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender);
+  font-size: var(--font-size-table);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.star {
+  fill: var(--color-warning);
+  color: var(--color-warning);
+}
+
+/* ---- Time-slot picker ---- */
+.slotPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slotDays {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 8px;
+}
+
+.slotDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 64px;
+  padding: 8px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 14px;
+  background: var(--color-white);
+  color: var(--color-navy-900);
+  font: inherit;
+  cursor: pointer;
+}
+
+.slotDay small {
+  font-size: var(--font-size-sm);
+}
+
+.slotDay strong {
+  font-size: 20px;
+}
+
+.slotDay:disabled {
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.slotDayOn {
+  border-color: var(--color-navy-900);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.slot {
+  height: 52px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 14px;
+  background: var(--color-white);
+  color: var(--color-navy-900);
+  font: inherit;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.slot:hover:not(:disabled) {
+  border-color: var(--color-lavender-300);
+}
+
+.slotOn {
+  border: 2px solid var(--color-violet);
+  background: var(--color-lavender);
+}
+
+.slotTaken {
+  color: var(--color-disabled-text);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.slotTz {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-navy-600);
+}
+
+/* ---- Step progress ---- */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card-patient);
+  background: var(--color-white);
+}
+
+.stepsTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: var(--color-navy-900);
+}
+
+.stepsTop span {
+  color: var(--color-navy-600);
+}
+
+.stepBars {
+  display: flex;
+  gap: 6px;
+}
+
+.stepBars span {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender-200);
+}
+
+.stepBars .barDone {
+  background: var(--color-navy-900);
+}
+
+.stepBars .barNow {
+  background: var(--color-violet);
+}
+
+.stepLabels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+  color: var(--color-navy-600);
+}
+
+.stepLabels li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--color-navy-400);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.stepDone {
+  color: var(--color-navy-900);
+}
+
+.stepDone .stepCircle {
+  border-color: var(--color-navy-900);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.stepNow {
+  color: var(--color-violet);
+  font-weight: var(--font-weight-semibold);
+}
+
+.stepNow .stepCircle {
+  border: 2px solid var(--color-violet);
+}
+
+/* ---- Bottom sheet ---- */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 20px 20px;
+  border-radius: 24px 24px 0 0;
+  background: var(--color-white);
+  box-shadow: 0 -12px 40px rgba(15, 30, 74, 0.14);
+}
+
+.sheetHandle {
+  align-self: center;
+  width: 48px;
+  height: 5px;
+  margin-bottom: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender-200);
+  cursor: pointer;
+}
+
+.sheetTop {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--color-navy-900);
+}
+
+.sheetTop strong {
+  font-family: var(--font-family-heading);
+  font-size: 18px;
+}
+
+.sheetTop span,
+.sheetSummary {
+  font-size: var(--font-size-sm);
+  color: var(--color-navy-600);
+}
+
+.sheetSummary {
+  margin: 0;
+}
+
+.sheetBody {
+  padding: 8px 0;
+}
+
+.sheetFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.sheetPrice {
+  font-family: var(--font-family-heading);
+  font-size: 22px;
+  color: var(--color-navy-900);
+}
+
+/* ---- Emergency banner ---- */
+.emergency {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1.5px solid var(--color-danger);
+  border-radius: 16px;
+  background: var(--color-danger-bg);
+  color: #a52a38;
+}
+
+.emergencyTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.emergencyText {
+  margin: 0;
+  padding-left: 30px;
+}
+
+.emergencyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-left: 30px;
+}
+
+.call112,
+.urgentBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.call112 {
+  border: 0;
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+
+.call112:hover {
+  color: var(--color-white);
+  background: #b92f3e;
+}
+
+.urgentBtn {
+  border: 1.5px solid var(--color-lavender-300);
+  background: var(--color-white);
+  color: var(--color-navy-900);
+}
+
+/* ---- Join-now bar ---- */
+.joinBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px var(--space-8);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.joinBar p {
+  flex: 1;
+  margin: 0;
+}
+
+.joinBar span {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.joinBarBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-navy-900);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+/* ---- Maintenance banner ---- */
+.maintenance {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px var(--space-8);
+  border-bottom: 1px solid #f0d9ab;
+  background: #fdf3e2;
+  color: #6b4a0f;
+}
+
+.maintenance p {
+  flex: 1;
+  margin: 0;
+}
+
+.maintenance button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ---- Session expired ---- */
+.expired {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  padding: 40px 32px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card-patient);
+  background: var(--color-white);
+  text-align: center;
+}
+
+.expired h2 {
+  margin: 8px 0 0;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.expired p {
+  margin: 0;
+  color: var(--color-navy-600);
+}
+
+.expiredIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 80px;
+  border-radius: 48% 52% 45% 55%;
+  background: var(--color-lavender-200);
+  color: var(--color-navy-900);
+}
+
+.expiredBtn {
+  width: 100%;
+  height: 52px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .joinBar,
+  .maintenance {
+    padding-inline: var(--space-4);
+  }
+
+  .joinBar span {
+    display: none;
+  }
+
+  .emergencyText,
+  .emergencyActions {
+    padding-left: 0;
+  }
+}

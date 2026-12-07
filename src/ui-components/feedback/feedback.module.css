@@ -181,3 +181,201 @@
 .emptyAction {
   margin-top: var(--space-3);
 }
+
+/* ==========================================================================
+   Portal additions — Admin p.1 (error state, drawer, confirm, undo toast)
+   ========================================================================== */
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.errorIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.errorState .emptyDescription {
+  max-width: 360px;
+  margin-bottom: 8px;
+}
+
+/* ---- Drawer ---- */
+.drawer {
+  box-shadow: -24px 0 64px rgba(15, 30, 74, 0.16) !important;
+}
+
+.drawerHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawerEyebrow {
+  margin: 0 0 2px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-violet);
+}
+
+.drawerTitle {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.drawerClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-navy-900);
+  cursor: pointer;
+}
+
+.drawerClose:hover {
+  background: var(--color-lavender);
+}
+
+.drawerBody {
+  font-size: var(--font-size-portal-body);
+}
+
+.drawerFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.detailList {
+  margin: 0;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.detailRow dt {
+  color: var(--color-muted);
+}
+
+.detailRow dd {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  text-align: right;
+  color: var(--color-navy-900);
+}
+
+/* ---- Confirm / type-to-confirm ---- */
+.confirm {
+  padding: 24px !important;
+  border-radius: var(--radius-card) !important;
+}
+
+.confirmHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.confirmIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.confirmTitle {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.confirmBody {
+  color: var(--color-navy-600);
+}
+
+.confirmInput {
+  width: 100%;
+  height: 44px;
+  margin-top: 16px;
+  padding: 0 14px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-input);
+  font: inherit;
+  color: var(--color-navy-900);
+  outline: none;
+}
+
+.confirmInput:focus {
+  border-color: var(--color-violet);
+  box-shadow: var(--shadow-focus);
+}
+
+.confirmFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ---- Undo toast (navy) ---- */
+.undoToast,
+.undoPopup:global(.ant-notification-notice) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px !important;
+  border-radius: 14px !important;
+  background: var(--color-navy-900) !important;
+  color: var(--color-white);
+  box-shadow: var(--shadow-float);
+}
+
+.undoPopup :global(.ant-notification-notice-title) {
+  color: var(--color-white) !important;
+}
+
+.undoText {
+  flex: 1;
+  font-weight: var(--font-weight-medium);
+}
+
+.undoButton {
+  border: 0;
+  background: transparent;
+  color: var(--color-lavender-300);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

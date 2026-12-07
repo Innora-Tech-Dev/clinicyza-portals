@@ -1,0 +1,77 @@
+/* Availability status card — Doctor p.2 */
+
+.card {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--color-navy-800);
+  color: var(--color-white);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dot,
+.railDot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+.railDot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 6px 0;
+}
+
+.available { background: var(--color-success); }
+.away { background: var(--color-warning); }
+.in_session { background: var(--color-violet); }
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(15, 30, 74, 0.55);
+}
+
+.option {
+  height: 32px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font: inherit;
+  font-size: var(--font-size-table);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.option:hover {
+  color: var(--color-white);
+}
+
+.optionActive,
+.optionActive:hover {
+  background: var(--color-lavender);
+  color: var(--color-navy-900);
+  font-weight: var(--font-weight-semibold);
+}
+
+.next {
+  margin: 10px 0 0;
+  font-size: var(--font-size-table);
+  color: var(--color-navy-400);
+}

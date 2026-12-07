@@ -473,3 +473,63 @@ hr {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* ==========================================================================
+   Portal identity (spec §2 "Portal identity") — set by PortalShell via data-portal.
+   Admin & doctor: dense, rounded-rect buttons, lavender-tinted canvas.
+   Patient: airier, pill buttons, 20px cards, 15px body.
+   ========================================================================== */
+
+:root {
+  --portal-button-radius: var(--radius-full);
+  --portal-card-radius: var(--radius-card);
+  --portal-canvas: var(--color-canvas);
+  --portal-body-size: var(--font-size-portal-body);
+  --portal-sidebar-bg: var(--color-navy-900);
+  --portal-sidebar-text: rgba(255, 255, 255, 0.78);
+  --portal-topbar-height: 76px;
+  --shadow-float: 0 16px 48px rgba(15, 30, 74, 0.14);   /* dropdowns, drawers, modals only */
+  --drawer-width: 480px;
+  --mobile-tabbar-height: 68px;
+}
+
+[data-portal="admin"],
+[data-portal="doctor"] {
+  --portal-button-radius: 10px;
+  --portal-card-radius: var(--radius-card);
+  --portal-canvas: var(--color-canvas);
+  --portal-body-size: var(--font-size-portal-body);
+}
+
+[data-portal="patient"] {
+  --portal-button-radius: var(--radius-full);
+  --portal-card-radius: var(--radius-card-patient);
+  --portal-canvas: var(--color-canvas-patient);
+  --portal-body-size: var(--font-size-patient-body);
+  --portal-sidebar-bg: var(--color-white);
+}
+
+/* Keyboard focus is always visible (WCAG) */
+[data-portal] :focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Visually hidden but available to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared loading shimmer */
+@keyframes cz-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}

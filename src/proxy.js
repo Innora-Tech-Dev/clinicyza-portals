@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
  * Without them, protected pages redirect to that portal's login.
  * This is a UX guard only — the API verifies every token itself.
  */
-const PUBLIC_PAGES = new Set(["login", "forgot-password", "reset-password"]);
+const PUBLIC_PAGES = new Set(["login", "forgot-password", "reset-password", "signup", "verify-email"]);
 
 export function proxy(request) {
   const { pathname, search } = request.nextUrl;

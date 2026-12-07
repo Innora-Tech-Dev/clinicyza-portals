@@ -1,0 +1,239 @@
+/* Shared document UI (M8): A4 preview, PDF viewer, status badge. */
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 760px;
+  padding: 36px 34px 28px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: var(--color-navy);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.sheetHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--color-violet);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand strong {
+  display: block;
+  font-size: 14px;
+}
+.brand small,
+.meta small {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 9.5px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--color-navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+.meta {
+  text-align: right;
+}
+.number {
+  font-weight: 700;
+}
+.title {
+  margin: 4px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 18px;
+  margin: 0;
+}
+.parties div {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.parties .rowWide {
+  grid-column: 1 / -1;
+}
+.parties dt {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+.parties dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.allergy {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--color-warning);
+  border-radius: 4px;
+  background: var(--color-warning-bg);
+  color: #8a5a10;
+  font-weight: 700;
+}
+.medTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+.medTable th {
+  padding: 4px 6px 4px 0;
+  border-bottom: 1px solid var(--color-hairline);
+  color: var(--color-text-secondary);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-align: left;
+}
+.medTable td {
+  padding: 6px 6px 6px 0;
+  border-bottom: 1px solid var(--color-hairline);
+  vertical-align: top;
+}
+.medTable td small {
+  display: block;
+}
+.controlled {
+  color: #8a5a10;
+  font-style: italic;
+}
+.pending {
+  margin: -6px 0 0;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+.block h3 {
+  margin: 0 0 2px;
+  color: var(--color-text-secondary);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.block p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.body {
+  margin: 0;
+}
+.bodyLarge {
+  font-size: 12.5px;
+}
+.note,
+.muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+.ticks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fasting {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--color-violet);
+  border-radius: 4px;
+  background: var(--color-lavender-50);
+  font-weight: 600;
+}
+.sheetFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.signature {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 190px;
+}
+.signature img {
+  max-width: 150px;
+  max-height: 48px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+.signature strong {
+  padding-top: 4px;
+  border-top: 1px solid var(--color-hairline);
+}
+.signature small,
+.qr small {
+  color: var(--color-text-secondary);
+  font-size: 9px;
+}
+.signLine {
+  height: 40px;
+}
+.qr {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.qrBox {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px dashed var(--color-lavender-300);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+/* PDF viewer */
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+}
+.frame {
+  flex: 1;
+  width: 100%;
+  min-height: 560px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  background: var(--color-canvas);
+}
+.viewerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.viewerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.voidNote {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-input);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-size: 14px;
+}

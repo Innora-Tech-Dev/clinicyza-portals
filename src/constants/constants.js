@@ -15,6 +15,8 @@ export const SITE = {
 
 export const CONTACT = {
   supportEmail: "support@clinicyza.com",
+  careEmail: "care@clinicyza.com",
+  doctorsEmail: "doctors@clinicyza.com",
 };
 
 export const ROUTES = {

@@ -186,3 +186,129 @@
 .textarea {
   padding-bottom: 22px;
 }
+
+/* Segmented control — lavender track, white raised selection (Admin p.1) */
+.segmented:global(.ant-segmented) {
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--color-lavender-50);
+  border: 1px solid var(--color-hairline);
+}
+
+.segmented :global(.ant-segmented-item) {
+  border-radius: 8px;
+  color: var(--color-navy-600);
+  font-weight: var(--font-weight-semibold);
+}
+
+.segmented :global(.ant-segmented-item-selected) {
+  color: var(--color-navy-900);
+  box-shadow: 0 1px 3px rgba(15, 30, 74, 0.12);
+}
+
+/* ---- 6-digit code boxes (Admin p.6, Doctor p.6, Patient p.4) ---- */
+.code {
+  display: flex;
+  gap: 10px;
+}
+
+.codeBox {
+  width: 52px;
+  height: 60px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  background: var(--color-white);
+  font-family: var(--font-family-heading);
+  font-size: 24px;
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  color: var(--color-navy-900);
+  outline: none;
+  transition: var(--transition-base);
+}
+
+.codeBox:focus {
+  border: 2px solid var(--color-violet);
+  box-shadow: var(--shadow-focus);
+}
+
+.codeBox:nth-child(3) {
+  margin-right: 10px;
+}
+
+.codeError .codeBox {
+  border-color: var(--color-danger);
+}
+
+@media (max-width: 400px) {
+  .code {
+    gap: 6px;
+  }
+
+  .codeBox {
+    width: 44px;
+    height: 54px;
+  }
+
+  .codeBox:nth-child(3) {
+    margin-right: 4px;
+  }
+}
+
+/* ---- Password strength ---- */
+.strength {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.strengthBars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.strengthBars span {
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender-200);
+}
+
+.strengthBars .strength_1 { background: var(--color-danger); }
+.strengthBars .strength_2 { background: var(--color-warning); }
+.strengthBars .strength_3,
+.strengthBars .strength_4 { background: var(--color-success); }
+
+.strengthLabel {
+  margin: 0;
+  font-size: var(--font-size-table);
+  font-weight: var(--font-weight-semibold);
+}
+
+.strengthText_0,
+.strengthText_1 { color: var(--color-danger); }
+.strengthText_2 { color: #9a6413; }
+.strengthText_3,
+.strengthText_4 { color: var(--color-success); }
+
+.ruleList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}
+
+.ruleList li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ruleOk {
+  color: var(--color-success);
+}

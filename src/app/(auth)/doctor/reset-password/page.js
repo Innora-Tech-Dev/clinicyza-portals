@@ -4,6 +4,6 @@ export const metadata = { title: "Doctor — reset password" };
 
 // /doctor/reset-password?token=…  (link from the reset email)
 export default async function DoctorResetPasswordPage({ searchParams }) {
-  const { token } = await searchParams;
-  return <Reset token={typeof token === "string" ? token : undefined} />;
+  const { token, mode } = await searchParams;
+  return <Reset token={typeof token === "string" ? token : undefined} mode={mode === "set" ? "set" : "reset"} />;
 }

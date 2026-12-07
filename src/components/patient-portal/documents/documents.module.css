@@ -1,0 +1,65 @@
+/* Patient › My documents (Patient p.29, first version). */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.toolbar > :last-child {
+  flex: 0 1 300px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card-patient, var(--radius-card));
+  background: var(--color-white);
+}
+.void {
+  opacity: 0.75;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-lavender-100);
+  color: var(--color-violet);
+}
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.text small {
+  color: var(--color-text-secondary);
+}
+.voidText {
+  color: var(--color-danger) !important;
+}
+.newTag {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-violet);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .card {
+    flex-wrap: wrap;
+  }
+}

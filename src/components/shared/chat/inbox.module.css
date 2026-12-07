@@ -1,0 +1,29 @@
+.inbox { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--space-4); height: calc(100vh - 190px); min-height: 520px; }
+.inbox3 { grid-template-columns: 300px minmax(0, 1fr) 300px; }
+.pane { display: flex; flex-direction: column; min-height: 0; padding: var(--space-4); border: 1px solid var(--color-hairline); border-radius: var(--radius-card); background: #fff; }
+.list { flex: 1; overflow-y: auto; margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.conv { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 10px; border: 0; border-radius: 12px; background: none; text-align: left; font: inherit; cursor: pointer; }
+.conv:hover { background: var(--color-lavender-50); }
+.convOn { background: var(--color-lavender-100); }
+.conv strong { display: block; font-size: 14px; }
+.conv small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-secondary); font-size: 13px; }
+.badge { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: var(--color-violet); color: #fff; font-size: 12px; font-weight: 700; text-align: center; }
+.flag { color: var(--color-danger); font-size: 12px; font-weight: 700; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--color-hairline); }
+.head h2 { margin: 0; font-size: 17px; }
+.head small { color: var(--color-text-secondary); }
+.headActions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.side { overflow-y: auto; font-size: 14px; }
+.side h3 { margin: 12px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-secondary); }
+.side p, .side li { margin: 0 0 4px; }
+.side ul { margin: 0; padding-left: 16px; }
+.muted { margin: 0; color: var(--color-text-secondary); font-size: 14px; }
+.back { display: none; }
+@media (max-width: 1100px) { .inbox3 { grid-template-columns: 280px minmax(0, 1fr); } .inbox3 > :last-child { display: none; } }
+@media (max-width: 760px) {
+  .inbox, .inbox3 { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .hasThread > :first-child { display: none; }
+  .noThread > :nth-child(2) { display: none; }
+  .back { display: inline-flex; }
+}

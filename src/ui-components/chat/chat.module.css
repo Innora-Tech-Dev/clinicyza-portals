@@ -1,0 +1,184 @@
+/* Chat bubbles — Doctor p.1, Patient p.2, Admin p.10 */
+
+.row {
+  display: flex;
+  margin: 6px 0;
+}
+
+.rowMine {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: min(560px, 82%);
+  padding: 12px 16px;
+  border-radius: 16px;
+}
+
+.other {
+  border: 1px solid var(--color-hairline);
+  border-bottom-left-radius: 6px;
+  background: var(--color-white);
+}
+
+.mine {
+  border-bottom-right-radius: 6px;
+  background: var(--color-lavender-200);
+}
+
+.hidden {
+  background: var(--color-neutral-bg);
+  border-color: transparent;
+}
+
+.hidden .text {
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.text {
+  margin: 0;
+  color: var(--color-navy-900);
+  white-space: pre-wrap;
+}
+
+.meta {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.mine .meta {
+  text-align: right;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.admin {
+  display: flex;
+  gap: 12px;
+  margin: 10px 0;
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-navy-900);
+  border-radius: 14px;
+  background: var(--color-white);
+  color: var(--color-navy-900);
+}
+
+.adminAuthor {
+  margin: 0 0 2px;
+  font-size: var(--font-size-table);
+  font-weight: var(--font-weight-semibold);
+}
+
+.adminText {
+  margin: 0;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-hairline);
+}
+
+.separatorSuccess span {
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-success-bg);
+  color: #17784f;
+  font-weight: var(--font-weight-semibold);
+}
+
+.docCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 14px;
+  background: var(--color-white);
+}
+
+.docIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-lavender);
+  color: var(--color-violet);
+}
+
+.docText {
+  display: flex;
+  flex-direction: column;
+}
+
+.docText strong {
+  color: var(--color-navy-900);
+}
+
+.docText small {
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}
+
+.docView {
+  height: 36px;
+  margin-left: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
+  background: var(--color-white);
+  color: var(--color-navy-900);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+}
+
+.typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-navy-600);
+  animation: typing 1.2s infinite ease-in-out;
+}
+
+.typing i:nth-child(2) { animation-delay: 0.15s; }
+.typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing i {
+    animation: none;
+  }
+}

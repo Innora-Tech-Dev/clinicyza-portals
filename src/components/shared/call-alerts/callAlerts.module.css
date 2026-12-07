@@ -1,0 +1,34 @@
+.joinBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-navy-900);
+  color: var(--color-white);
+  font-size: 14px;
+}
+.joinBar > span {
+  flex: 1;
+  min-width: 200px;
+}
+.toastWrap {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  width: min(380px, calc(100vw - 32px));
+}
+.toastClose {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 1;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}

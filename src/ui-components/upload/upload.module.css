@@ -1,0 +1,142 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 20px;
+  border: 1.5px dashed var(--color-lavender-300);
+  border-radius: 14px;
+  background: var(--color-lavender-50);
+  text-align: center;
+  transition: var(--transition-base);
+}
+
+.zoneActive {
+  border-color: var(--color-violet);
+  background: var(--color-lavender);
+}
+
+.zoneIcon {
+  color: var(--color-violet);
+}
+
+.zoneText {
+  margin: 4px 0 0;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.zoneHint {
+  margin: 0;
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}
+
+.browse {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-violet);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  background: var(--color-white);
+}
+
+.ext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-lavender);
+  color: var(--color-violet);
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+}
+
+.extPdf {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.rowBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rowName {
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-navy-900);
+}
+
+.rowError {
+  font-size: var(--font-size-table);
+  color: var(--color-danger);
+}
+
+.row.rowError {
+  border-color: #f2b9c0;
+}
+
+.progress {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-violet);
+  transition: width var(--duration-base) var(--ease-standard);
+}
+
+.pct {
+  font-size: var(--font-size-table);
+  color: var(--color-muted);
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-navy-600);
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: var(--color-lavender);
+}

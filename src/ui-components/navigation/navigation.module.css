@@ -77,3 +77,48 @@
     display: none;
   }
 }
+
+/* Underline tabs — Admin p.1 */
+.tabs {
+  display: flex;
+  gap: var(--space-6);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-hairline);
+  scrollbar-width: none;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--color-navy-600);
+  font: inherit;
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-navy-900);
+}
+
+.tabActive {
+  border-bottom-color: var(--color-navy-900);
+  color: var(--color-navy-900);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tabCount {
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender);
+  color: var(--color-navy-900);
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+}

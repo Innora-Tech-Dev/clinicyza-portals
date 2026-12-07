@@ -9,7 +9,7 @@
   justify-content: center;
   gap: var(--space-2);
   border: 1.5px solid transparent;
-  border-radius: var(--radius-full);
+  border-radius: var(--portal-button-radius, var(--radius-full));
   font-family: var(--font-family-body);
   font-weight: var(--font-weight-semibold);
   line-height: 1;
@@ -102,6 +102,43 @@
   color: var(--color-navy-900);
 }
 
+/* ---------- Destructive · danger red (refund, suspend, delete) ---------- */
+
+.destructive {
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+
+.destructive:hover,
+.destructive.isHover {
+  background: #b92f3e;
+  color: var(--color-white);
+}
+
+.destructive:disabled:not(.loading) {
+  background: #f2b9c0;
+  color: var(--color-white);
+}
+
+/* ---------- Secondary in the portals: hairline outline (Admin p.1) ---------- */
+
+[data-portal] .secondary {
+  border-color: var(--color-hairline);
+}
+
+[data-portal] .secondary:hover,
+[data-portal] .secondary.isHover {
+  border-color: var(--color-lavender-200);
+}
+
+/* ---------- Extra small (dense tables, chips) ---------- */
+
+.xs {
+  height: 32px;
+  padding-inline: 12px;
+  font-size: var(--font-size-table);
+}
+
 /* ---------- Disabled (all variants) ---------- */
 
 .button:disabled:not(.loading) {
@@ -186,4 +223,10 @@
   border-color: transparent;
   color: var(--color-disabled-text);
   cursor: not-allowed;
+}
+
+/* Icon buttons are rounded squares in admin/doctor, circles in the patient portal */
+[data-portal="admin"] .iconButton,
+[data-portal="doctor"] .iconButton {
+  border-radius: 10px;
 }

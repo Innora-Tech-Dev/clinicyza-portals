@@ -1,0 +1,309 @@
+/* Doctor › Schedule & availability (Doctor p.32) */
+.page {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 96px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.side {
+  display: grid;
+  gap: 16px;
+}
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-card, #fff);
+  padding: 20px;
+}
+.card h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--color-lavender-100);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-violet);
+}
+.dayRow {
+  display: grid;
+  grid-template-columns: 44px 44px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-border);
+}
+.dayRow:first-of-type {
+  border-top: 0;
+}
+.dayName {
+  color: var(--color-navy);
+}
+.ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.range {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #fff;
+}
+.range input {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-navy);
+  background: #fff;
+}
+.range input:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 1px;
+}
+.rangeBad {
+  border-color: var(--color-danger);
+}
+.rangeError {
+  position: absolute;
+  left: 8px;
+  top: 100%;
+  font-size: 11px;
+  color: var(--color-danger);
+  white-space: nowrap;
+}
+.x {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.x:hover,
+.x:focus-visible {
+  background: var(--color-lavender-50);
+  color: var(--color-navy);
+}
+.addRange {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-navy);
+  cursor: pointer;
+}
+.addRange:hover {
+  border-color: var(--color-violet);
+}
+.muted {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+.hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tzPreview {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--color-lavender-100);
+  font-size: 13px;
+}
+.tzPreview p {
+  margin: 0 0 4px;
+}
+.tzLine {
+  color: var(--color-navy);
+}
+.tzSmall {
+  color: var(--color-violet);
+  font-size: 12px;
+  margin-top: 6px !important;
+}
+.citySelect {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-bottom: 1px dashed var(--color-violet);
+  background: transparent;
+  color: var(--color-navy);
+}
+.month {
+  margin-bottom: 8px;
+}
+.monthHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.monthDow {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+.monthDay {
+  padding: 6px 0;
+  border-radius: 8px;
+  background: var(--color-lavender-50);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.monthOff {
+  background: var(--color-navy);
+  color: #fff;
+  text-decoration: line-through;
+}
+.monthToday {
+  box-shadow: inset 0 0 0 2px var(--color-violet);
+}
+.excList {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.excList li {
+  display: grid;
+  grid-template-columns: 110px 1fr 28px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+}
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.legendFree {
+  background: var(--color-lavender-200);
+}
+.legendBooked {
+  background: var(--color-navy);
+  margin-left: 8px;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(84px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+}
+.weekDay {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.weekHead {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.weekSlot {
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--color-lavender-200);
+  font-size: 12px;
+  color: var(--color-navy);
+}
+.saveBar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-navy);
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(15, 30, 74, 0.25);
+}
+.saveDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-warning);
+  margin-right: 8px;
+}
+.saveActions {
+  display: inline-flex;
+  gap: 8px;
+}
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .dayRow {
+    grid-template-columns: 44px 1fr;
+  }
+  .ranges {
+    grid-column: 1 / -1;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}

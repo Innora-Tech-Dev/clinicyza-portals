@@ -1,12 +1,25 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { PORTALS } from "@/constants/portals";
 import PortalNavbar from "@/components/shared/portal-shell/PortalNavbar";
+import { usePortal } from "@/components/shared/portal-shell/PortalContext";
 
-/** Admin portal top bar — title follows the active sidebar item. */
+/** "+ Create ▾" menu (Admin p.3). Targets open their screens as each milestone lands. */
+const CREATE_MENU = [
+  { label: "Appointment", href: "/admin/appointments", permission: "appointments" },
+  { label: "Coupon", href: "/admin/coupons", permission: "coupons" },
+  { label: "Blog post", href: "/admin/blogs", permission: "website_content" },
+  { label: "Broadcast notification", href: "/admin/notifications", permission: "notifications" },
+  { label: "Invite admin user", href: "/admin/admin-users", permission: "admin_users" },
+];
+
+/** Admin top bar — breadcrumb + title, ⌘K search, Create, notifications, chats, avatar. */
 export default function Navbar() {
-  const pathname = usePathname();
-  const active = PORTALS.admin.nav.find((item) => pathname.startsWith(item.href));
-  return <PortalNavbar title={active?.label ?? "Admin portal"} />;
+  const { can } = usePortal();
+  return (
+    <PortalNavbar
+      search
+      createMenu={CREATE_MENU.filter((item) => can(item.permission))}
+      chatHref={can("chat:read") ? "/admin/chat-monitor" : undefined}
+    />
+  );
 }

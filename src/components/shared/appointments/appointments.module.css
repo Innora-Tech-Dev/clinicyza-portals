@@ -1,0 +1,229 @@
+/* Shared appointment pieces (M6): detail, cancel, reschedule, slot chooser. Tokens only. */
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-lavender);
+}
+.heroText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+.heroText strong {
+  font-size: 16px;
+  color: var(--color-navy-900);
+}
+.heroText small {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ref {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+.sectionTitle {
+  margin: 0 0 var(--space-3);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.quote {
+  margin: 0 0 var(--space-3);
+  font-size: 15px;
+  color: var(--color-navy-900);
+}
+.muted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.error {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--color-danger);
+}
+.block {
+  display: block;
+  color: var(--color-text-muted);
+}
+.facts,
+.money {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.facts div,
+.money div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: var(--space-3);
+  font-size: 14px;
+}
+.facts dt,
+.money dt {
+  color: var(--color-text-secondary);
+}
+.facts dd,
+.money dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--color-navy-900);
+}
+.money div {
+  grid-template-columns: 1fr auto;
+}
+.moneyTotal {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-hairline);
+  font-weight: 700;
+}
+.refundLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.files button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-navy-900);
+  text-align: left;
+  cursor: pointer;
+}
+.files button span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.files button small {
+  color: var(--color-text-muted);
+}
+.files button:hover {
+  border-color: var(--color-violet);
+}
+.stars {
+  margin: 0 0 var(--space-2);
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--color-warning);
+}
+.stars span {
+  color: var(--color-hairline);
+}
+.policy {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+}
+.policy svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.policyOk {
+  background: var(--color-success-bg);
+  color: var(--color-navy-900);
+}
+.policyOk svg {
+  color: var(--color-success);
+}
+.policyWarn {
+  background: var(--color-warning-bg);
+  color: var(--color-navy-900);
+}
+.policyWarn svg {
+  color: var(--color-warning);
+}
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.modalBody p {
+  margin: 0;
+}
+.modalActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+.linkButton {
+  border: 0;
+  background: none;
+  padding: 4px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-violet);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.slotChooser {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.weekNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.outcomes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

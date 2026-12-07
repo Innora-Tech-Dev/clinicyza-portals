@@ -21,7 +21,7 @@ export default function DateField({
         format={format}
         placeholder="DD / MM / YYYY"
         prefix={<Icon name="calendar" size={18} className={styles.prefixIcon} />}
-        suffixIcon={null}
+        suffix={null}
         status={status === "error" ? "error" : undefined}
         style={{ width: "100%" }}
         {...pickerProps}

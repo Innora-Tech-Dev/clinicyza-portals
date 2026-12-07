@@ -212,3 +212,16 @@
   height: 40px;
   font-size: 13px;
 }
+
+.avatar_lg {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+}
+
+.avatar_xl {
+  width: 80px;
+  height: 80px;
+  font-size: 26px;
+  font-family: var(--font-family-heading);
+}
